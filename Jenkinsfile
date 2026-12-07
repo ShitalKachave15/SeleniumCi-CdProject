@@ -1,57 +1,30 @@
 pipeline {
-
     agent any
 
     tools {
-        maven 'Maven-3'
+        jdk 'JDK'
+        maven 'Maven'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading source code'
-                checkout scm
+                git branch: 'main',
+                    url: 'https://github.com/ShitalKachave15/SeleniumCi-CdProject.git'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building Maven project'
                 bat 'mvn clean compile'
             }
         }
 
-        stage('Execute Automation Tests') {
+        stage('Test') {
             steps {
-                echo 'Executing Selenium TestNG tests'
                 bat 'mvn test'
             }
         }
-
-        stage('Publish Test Results') {
-            steps {
-                junit 'target/surefire-reports/*.xml'
-            }
-        }
-    }
-
-    post {
-
-        always {
-            archiveArtifacts(
-                artifacts: 'target/surefire-reports/**/*',
-                allowEmptyArchive: true
-            )
-        }
-
-        success {
-            echo 'Automation execution successful'
-        }
-
-        failure {
-            echo 'Automation execution failed'
-        }
-
     }
 }
