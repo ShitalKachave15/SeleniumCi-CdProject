@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         jdk 'JDK 21'
-        maven 'Maven'
+        maven 'Maven-3'
     }
 
     stages {
